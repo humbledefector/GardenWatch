@@ -2,6 +2,7 @@ GardenWatch changelog
 =====================
 
 0.2.1 Alpha
+- Updated project credits to identify ChatGPT as the maker and Elias and Nana as inspiration.
 - Added a responsive split-pane layout for the resizable main window.
 - Reworked selected-flowerpot details into aligned label/value columns.
 - Retained the Garden, Overview, History, Settings, and About tabs.
