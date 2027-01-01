@@ -1,0 +1,60 @@
+GardenWatch 0.2.1 Alpha
+======================
+Final Fantasy XI gardening companion
+Standard Ashita v4 Lua addon; intended for VanaCore's Ashita compatibility layer.
+
+INSTALLATION
+------------
+1. In game, unload any older version:
+       /addon unload gardenwatch
+2. Extract GardenWatch_0.2.1_Alpha_Ashita_ResponsiveUI.zip.
+3. Place/replace the included gardenwatch folder at:
+       addons\ashita\gardenwatch\
+   The main addon file should be:
+       addons\ashita\gardenwatch\gardenwatch.lua
+4. Load the addon:
+       /addon load gardenwatch
+5. The GardenWatch window opens automatically by default. If it does not, use:
+       /gardenwatch show
+
+COMMANDS
+--------
+/gardenwatch              Toggle the GardenWatch window.
+/gardenwatch show         Show the window.
+/gardenwatch hide         Hide the window.
+/gardenwatch refresh      Refresh the displayed flowerpot data.
+/gardenwatch scan         Print a detailed diagnostic scan in chat.
+/gardenwatch help         Show this help.
+
+CURRENT FEATURES
+----------------
+- Dark charcoal / gold ImGui window inspired by VanaCore's UI.
+- Resizable window with responsive split panels.
+- Detail properties use aligned label/value columns.
+- Garden, Overview, History, Settings, and About tabs.
+- Scans installed flowerpots in Mog Safe and Mog Safe 2.
+- Selectable pot rows, per-pot details, planting timestamps, and live countdowns.
+- Displays plant, stage, installed, dried, strength, and client Examined-bit information.
+- Displays first and second crystal fields with growth-stage guidance.
+- Observes outgoing Moogle plant-check packet 0x0FD and records session history.
+- Auto-refresh interval setting and manual refresh.
+- About credit: "Grown with love by Elias and Shaddam".
+
+SAFETY / SCOPE
+--------------
+This version is informational and read-only with respect to gameplay actions. It does not send,
+inject, block, modify, or replay game packets. It does not automate Moogle interactions,
+plant examination, crystal feeding, harvesting, or clearing flowerpots.
+
+KNOWN LIMITATIONS
+-----------------
+- Examination-request history is session-only and clears when the addon unloads.
+- The client-side Examined bit may remain stale after a Moogle check; the separate session
+  observer is displayed as well.
+- Crystal opportunities are inferred from decoded pot state and known growth-stage rules.
+  Live testing of every plant/crystal combination on CatsEyeXI is not yet complete.
+- No reminders, notifications, harvest-result calculator, or direct gardening actions are included.
+
+CREDIT
+------
+Grown with love by Elias and Shaddam.
