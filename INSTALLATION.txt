@@ -82,4 +82,4 @@ KNOWN ALPHA LIMITATIONS
 
 CREDIT
 ------
-Made with ChatGPT, Inspired by Nana <3
+Made by ChatGPT, Inspired by Elias and Nana.
