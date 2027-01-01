@@ -106,4 +106,4 @@ Our intention is to build a transparent, useful gardening companion that respect
 
 ---
 
-*GardenWatch — Made with ChatGPT, Inspired by Nana <3*
+*GardenWatch — Made by ChatGPT, Inspired by Elias and Nana.*
