@@ -4,7 +4,7 @@
 
 **An Ashita v4 addon for monitoring classic Mog House flowerpot gardening.**
 
-*Made with ChatGPT, Inspired by Nana*
+*Made with ChatGPT, Inspired by Nana <3*
 
 ---
 
@@ -104,6 +104,6 @@ The project does not assign itself an official policy tier or claim staff approv
 
 ## Credits
 
-**Grown with love by Elias and Shaddam.**
+**Made by ChatGPT, Inspired by Nana <3**
 
 Created out of a love for Final Fantasy XI, classic gardening, experimentation, and the possibility of building something useful for the CatsEyeXI community.
