@@ -2,21 +2,30 @@ GardenWatch changelog
 =====================
 
 0.2.1 Alpha
-- Added responsive split-pane layout for the resizable main window.
+- Added a responsive split-pane layout for the resizable main window.
 - Reworked selected-flowerpot details into aligned label/value columns.
 - Retained the Garden, Overview, History, Settings, and About tabs.
-- Retained read-only inventory scanning and outgoing examination-request observation.
+- Retained local inventory scanning and passive observation of outgoing
+  examination requests.
+- Added/configured local auto-refresh controls and a container filter.
 
 0.2.0 Alpha
 - Introduced the first in-game graphical interface.
-- Added garden inventory table, overview, selected-pot details, and supporting tabs.
+- Added the flowerpot inventory table, overview, selected-pot details, and
+  supporting tabs.
 
 0.1.2
-- Added observation of outgoing Moogle plant-check requests (packet 0x0FD).
+- Added passive observation of outgoing Moogle plant-check requests (packet 0x0FD).
 - Added session-only check-request history.
 
 0.1.1
-- Changed the addon command to /gardenwatch to avoid conflicting with the game's /garden command.
+- Changed the addon command to /gardenwatch to avoid conflicting with the
+  game's /garden command.
 
 0.1.0
 - Initial inventory scanning and gardening diagnostics.
+
+NOTES
+-----
+All 0.2.1 functionality is informational with respect to gameplay. Future
+active gardening features are proposals only and are not included in this build.
