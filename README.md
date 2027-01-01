@@ -1,133 +1,71 @@
-# GardenWatch
-
-### A Final Fantasy XI Gardening Companion
-
-**An Ashita v4 addon for monitoring and managing classic Mog House flowerpot gardening.**
-
-*Grown with love for CatsEyeXI by Elias and Shaddam.*
-
+GardenWatch
+Final Fantasy XI Gardening Companion for the CatsEyeXI Community
+An Ashita v4 addon for monitoring classic Mog House flowerpot gardening.
 ---
-
-## Overview
-
-GardenWatch is a gardening companion addon for Final Fantasy XI, initially developed for CatsEyeXI using VanaCore's Ashita v4 compatibility environment.
-
-The project aims to make classic Mog House gardening easier to monitor, understand, and enjoy through a clean graphical interface.
-
-GardenWatch brings flowerpot inventory information, plant growth stages, development timers, and crystal-feeding information together in one convenient location.
-
-The long-term goal is to create a useful gardening tool that can help encourage participation in gardening and contribute to a more active in-game gardening economy.
-
-## Current Development Status
-
-**Version:** 0.2.1 Alpha  
-**Platform:** Ashita v4 Lua addon  
-**Environment:** CatsEyeXI / VanaCore  
-**Status:** Active development
-
-The current alpha has been successfully loaded and tested in-game.
-
-### Implemented Features
-
-- Scans Mog Safe and Mog Safe 2 for flowerpots.
-- Identifies flowerpot types and planted seed varieties.
-- Displays plant growth stages and estimated time until the next stage.
-- Displays planting timestamps and plant strength.
-- Tracks installed and dried flowerpot states.
-- Reads available crystal-feeding information.
-- Displays an overview of the player's garden.
-- Provides a graphical interface with Garden, Overview, History, Settings, and About tabs.
-- Supports a resizable window and responsive layout.
-- Observes outgoing plant-examination requests made through normal in-game interaction.
-
-The current version is informational. It does not independently perform gardening actions on behalf of the player.
-
-## Planned Development
-
-The following features are proposed for future versions. They have not yet been implemented and are subject to CatsEyeXI staff review and approval where required.
-
-### Context-Sensitive Flowerpot Menu
-
-A right-click menu on individual flowerpots, offering actions appropriate to the selected plant and its current growth stage.
-
-### Plant Examination
-
-Allow the player to initiate an examination of an individual flowerpot directly through GardenWatch.
-
-An optional attended examination-all function is also being considered.
-
-### Crystal Feeding
-
-Allow the player to select an eligible crystal from available storage and feed it to a flowerpot when the plant reaches the appropriate growth stage.
-
-### Harvesting
-
-Provide a convenient way to harvest mature plants.
-
-### Flowerpot Clearing
-
-Allow the player to clear an occupied flowerpot when appropriate, with an explicit confirmation before destructive actions.
-
-### Gardening History and Statistics
-
-Expand the history and statistics features to help players understand their gardening results and contribute useful observations about classic flowerpot gardening.
-
-## Design Principles
-
-GardenWatch is being developed with the following principles:
-
-- Player control: Gameplay actions should always require an intentional player action.
-- Transparency: The addon should clearly communicate what it reads and what actions it performs.
-- No unattended automation: GardenWatch is not intended to perform gardening tasks while the player is absent.
-- Compatibility: Maintain compatibility with the standard Ashita v4 Lua addon environment supported by VanaCore.
-- Compliance: Proposed active functionality will be submitted for CatsEyeXI review before implementation and use where approval is required.
-
-## Installation
-
-The addon is designed to be installed as a standard Ashita v4 addon in:
-
-`addons\ashita\gardenwatch\`
-
-The current development command is:
-
-`/gardenwatch`
-
-Additional installation instructions will be provided with stable releases.
-
-## Compatibility and Scope
-
-GardenWatch currently targets classic Mog House flowerpot gardening.
-
-It is not intended to manage Mog Garden activities or other unrelated gardening systems.
-
-The initial development target is CatsEyeXI using VanaCore's Ashita compatibility layer.
-
-## Project Roadmap
-
-| Milestone | Description | Status |
-|---|---|---|
-| 0.1.x | Initial inventory scanning and diagnostics | Complete |
-| 0.2.0 | First graphical interface alpha | Complete |
-| 0.2.1 | Responsive interface improvements | Complete |
-| 0.3.0 | Context-sensitive flowerpot interface | Planned |
-| 0.4.x | Reviewed and approved interactive actions | Pending review |
-| 1.0.0 | Stable release | Future goal |
-
-Milestones and timelines may change as development and testing continue.
-
-## Approval and Review
-
-GardenWatch is being developed with respect for CatsEyeXI's addon policies.
-
-The current read-only functionality and the proposed future interactive features are being treated as separate development scopes.
-
-We intend to submit the source code and proposed functionality to CatsEyeXI staff for review and tier classification before introducing features that perform active gameplay actions.
-
-No claim of staff approval or official endorsement is made.
-
-## Credits
-
-**Grown with love by Elias and Shaddam.**
-
+Overview
+GardenWatch is a gardening companion initially developed for CatsEyeXI using VanaCore's Ashita v4 compatibility environment. It brings local flowerpot inventory data, plant growth stages, timestamps, countdowns, and recorded crystal-feed information into one graphical interface.
+The project's longer-term goal is to make classic Mog House gardening easier to understand and more approachable, encourage experimentation and shared knowledge, and help support a more active in-game gardening economy.
+Current release
+Item	Details
+Version	0.2.1 Alpha
+Client interface	Standard Ashita v4 Lua addon
+Initial environment	CatsEyeXI through VanaCore's Ashita compatibility layer
+Development status	Active alpha development
+The 0.2.1 build has been loaded and exercised in-game. It is an early release, not a declared stable release or an officially approved CatsEyeXI addon.
+What 0.2.1 currently does
+Scans Mog Safe and Mog Safe 2 for items identified by the client resources as flowerpots. The list is not limited to installed pots; the installed state is displayed separately.
+Reads the flowerpot's local extended item data to display plant type, growth stage, planting timestamp, next-stage timestamp, stored crystal-feed fields, installed/dried flags, the client examination bit, and strength.
+Calculates a live countdown from the next-stage timestamp already present in the local item data, using the computer's local clock.
+Provides a selectable flowerpot list, container filters, a text filter, and selected-pot details.
+Provides Garden, Overview, History, Settings, and About tabs.
+Refreshes the local inventory view automatically every 15 seconds by default. Automatic refresh can be disabled and its interval can be adjusted from 5 to 60 seconds in Settings. Manual refresh is also available.
+Allows the player to show or hide the window, request a local refresh, or print a diagnostic scan using `/gardenwatch` commands.
+Passively observes outgoing plant-examination request packet `0x0FD` when the player performs an examination through normal in-game interaction. The observation is recorded locally for the current addon session.
+Important interpretation notes
+Crystal information is pot information, not an inventory search. GardenWatch interprets the flowerpot's recorded crystal fields and growth stage to show whether a feed window is upcoming, appears available, or has already been recorded. It does not search storage for crystals, verify that a suitable crystal is available, or feed one.
+A check observation is not a server acknowledgement. The History tab and “Checked this session” count indicate that GardenWatch observed the outgoing request generated by the normal client. They do not independently prove that the server accepted or completed the examination.
+The client examination bit can be stale. After a Moogle check, the local `Examined` field may not immediately reflect the server-side change. The separate request observation is provided so the two pieces of information are not confused.
+History is temporary. The check history is held in memory, is limited to the most recent 60 observed requests, and is cleared when the addon unloads.
+What 0.2.1 does not do
+The current release is informational with respect to gameplay. It does not:
+Send, inject, replay, alter, suppress, or block game-network packets.
+Initiate a Moogle plant examination.
+Plant seeds or feed crystals.
+Search inventory for available crystals.
+Harvest plants, clear flowerpots, move items, or otherwise modify inventory or gardening state.
+Execute gardening actions on a timer, in the background, or while the player is away.
+Connect to an external service or transmit player data to a project server.
+GardenWatch does handle its own `/gardenwatch` slash command locally. This is separate from game-network packet handling and does not replace or intercept the game's `/garden` command.
+Commands
+Command	Function
+`/gardenwatch`	Toggle the GardenWatch window
+`/gardenwatch show`	Show the window
+`/gardenwatch hide`	Hide the window
+`/gardenwatch refresh`	Refresh the local flowerpot inventory view
+`/gardenwatch scan`	Print a detailed diagnostic scan in chat
+`/gardenwatch help`	Display command help
+Installation
+GardenWatch is packaged as a standard Ashita v4 addon for the Ashita compatibility environment provided by VanaCore. It is not a VanaCore-native addon.
+Unload an older copy, if present: `/addon unload gardenwatch`.
+Extract `GardenWatch_0.2.1_Alpha_Ashita_ResponsiveUI.zip`.
+Place or replace the included `gardenwatch` folder under `addons\\ashita\\`.
+Confirm the main file is `addons\\ashita\\gardenwatch\\gardenwatch.lua`.
+Load it with `/addon load gardenwatch`.
+The window opens on load by default. If it is hidden, use `/gardenwatch show`.
+Do not install this build under `addons\\vanacore`.
+Roadmap
+The roadmap is proposed work, not a description of features currently present in 0.2.1.
+Milestone	Goal	Status
+0.1.x	Inventory scanning and diagnostics	Complete
+0.2.0	First in-game graphical interface	Complete
+0.2.1	Responsive layout and clearer selected-pot details	Complete
+0.3.0	Context-sensitive flowerpot interface and action previews, without sending gameplay actions	Planned
+0.4.x	Player-initiated gardening actions, only after required CatsEyeXI review and approval	Pending review
+1.0.0	Stable release	Future goal
+Potential future actions include player-initiated examination, crystal feeding, harvesting, and flowerpot clearing. Their implementation and use will depend on staff guidance and any required approval. Any destructive operation is intended to have a clear confirmation step. GardenWatch is not intended to provide unattended gardening automation.
+Policy and review
+GardenWatch is being developed with respect for the CatsEyeXI Addon Policy. The current informational implementation and proposed future active features are treated as separate scopes.
+The project does not assign itself an official policy tier or claim staff approval. Please see `POLICY.md` for the implementation scope, proposed roadmap, and specific questions for CatsEyeXI staff.
+Credits
+ChatGPT and Nana (for the inspiration)
 Created out of a love for Final Fantasy XI, classic gardening, experimentation, and the possibility of building something useful for the CatsEyeXI community.
-
