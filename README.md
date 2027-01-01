@@ -1,10 +1,10 @@
 # GardenWatch
 
-### Final Fantasy XI Gardening Companion
+### Final Fantasy XI Gardening Companion for the CatsEyeXI Community
 
 **An Ashita v4 addon for monitoring classic Mog House flowerpot gardening.**
 
-*Grown with love by Elias and Shaddam.*
+*Made with ChatGPT, Inspired by Nana*
 
 ---
 
